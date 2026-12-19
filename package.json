@@ -1,0 +1,20 @@
+{
+  "name": "light-sculpt",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs verify/*.test.mjs bench/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs",
+    "qa": "node qa/browser.mjs",
+    "solve": "node scripts/solve.mjs",
+    "bench": "node bench/verify.mjs && node bench/score.mjs"
+  }
+}

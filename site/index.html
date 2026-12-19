@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090e16" />
+    <title>Inverse optics · Light Sculpt</title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./app.css" />
+  </head>
+  <body data-status="loading">
+    <header>
+      <div class="wrap top">
+        <img src="./mark.svg" alt="" width="38" height="38" />
+        <strong>Inverse optics</strong>
+        <span class="sim" data-t="simulation">Simulation</span>
+        <span class="fill"></span>
+        <button id="lang"><i data-icon="language"></i><span data-t="language">中文</span></button>
+        <a id="source" href="https://github.com/loaff123/light-sculpt" target="_blank" rel="noopener"
+          ><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2.24c-3.34.73-4.05-1.4-4.05-1.4-.54-1.4-1.33-1.76-1.33-1.76-1.1-.75.08-.74.08-.74 1.2.08 1.83 1.24 1.83 1.24 1.07 1.84 2.8 1.3 3.48 1 .1-.77.42-1.3.76-1.6-2.66-.3-5.46-1.34-5.46-5.95 0-1.32.47-2.4 1.24-3.25-.12-.3-.54-1.54.12-3.2 0 0 1.02-.33 3.32 1.23a11.6 11.6 0 0 1 6.05 0c2.3-1.56 3.31-1.23 3.31-1.23.66 1.66.24 2.9.12 3.2.77.85 1.24 1.93 1.24 3.25 0 4.62-2.8 5.64-5.48 5.94.43.37.82 1.1.82 2.23v3.28c0 .32.21.68.83.57A12 12 0 0 0 12 .5Z"
+            /></svg
+          ><span data-t="source">Source</span><i data-icon="arrow"></i
+        ></a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <h1><span data-t="question">Can clear glass draw with </span><em data-t="light">light?</em></h1>
+        <p data-t="intro">
+          Pick a target or draw your own. Shape the glass to focus a uniform beam into your design.
+        </p>
+      </div>
+      <div class="lab">
+        <section class="panel design">
+          <div class="row">
+            <h2 data-t="target">Target</h2>
+            <button id="clear"><i data-icon="erase"></i><span data-t="clear">Clear</span></button>
+          </div>
+          <div class="pad">
+            <canvas id="target" width="256" height="256" tabindex="0" data-a="draw"></canvas
+            ><i data-icon="pen"></i>
+          </div>
+          <div id="presets">
+            <button data-id="bloom"><i data-icon="flower"></i><span data-t="bloom">Bloom</span></button>
+            <button data-id="orbit"><i data-icon="orbit"></i><span data-t="orbit">Orbit</span></button>
+            <button data-id="islands"><i data-icon="stars"></i><span data-t="islands">Stars</span></button>
+          </div>
+          <div class="action">
+            <button id="shape" disabled><i data-icon="spark"></i><span>Shape the glass</span></button>
+            <button id="cancel" hidden><i data-icon="stop"></i><span data-t="cancel">Cancel</span></button>
+          </div>
+          <span id="mode" aria-live="polite"></span>
+        </section>
+        <section class="panel bench">
+          <div class="toolbar">
+            <div id="views">
+              <button data-view="rays" aria-pressed="true">
+                <i data-icon="rays"></i><span data-t="rays">Rays</span>
+              </button>
+              <button data-view="section">
+                <i data-icon="section"></i><span data-t="section">Section</span>
+              </button>
+              <button data-view="mesh"><i data-icon="mesh"></i><span data-t="mesh">Mesh</span></button>
+            </div>
+            <button id="reset"><i data-icon="reset"></i><span data-t="reset">Reset</span></button>
+          </div>
+          <div id="stage">
+            <canvas id="scene" tabindex="0" data-a="scene"></canvas>
+            <canvas id="screen" width="64" height="64" data-a="screen"></canvas>
+            <button id="probe"><i data-icon="probe"></i><span data-t="probe">Inspect rays</span></button>
+            <button id="rotate" data-a="rotate"><i data-icon="rotate"></i><span>0°</span></button>
+          </div>
+          <div class="stats">
+            <div><span data-t="region">Light on target</span><output id="roi">—</output></div>
+            <div><span data-t="power">Throughput</span><output id="flux">—</output></div>
+            <div><span data-t="traced">Rays traced</span><output id="count">65,536</output></div>
+          </div>
+        </section>
+        <section class="panel controls">
+          <div class="transport">
+            <button id="play" data-a="play"><i data-icon="play"></i></button>
+            <div class="track">
+              <label for="step"
+                ><span data-t="step">Optimisation step</span><output id="steps"></output
+              ></label>
+              <input id="step" type="range" min="0" max="1" value="0" />
+            </div>
+          </div>
+          <div class="distance">
+            <i data-icon="wall"></i>
+            <div class="track">
+              <label for="wall"
+                ><span data-t="wall">Wall distance</span><output id="gap">100 mm</output></label
+              >
+              <input id="wall" type="range" min="60" max="140" value="100" />
+            </div>
+          </div>
+        </section>
+      </div>
+      <details>
+        <summary>
+          <i data-icon="info"></i><span data-t="how">How the simulation works</span><i data-icon="down"></i>
+        </summary>
+        <div class="notes">
+          <div>
+            <h3 data-t="physics"></h3>
+            <p data-t="model"></p>
+            <p data-t="omitted"></p>
+          </div>
+          <div>
+            <h3 data-t="metrics"></h3>
+            <p data-t="scale"></p>
+            <p id="live"></p>
+            <a
+              id="report"
+              href="https://github.com/loaff123/light-sculpt/blob/main/docs/results.md"
+              target="_blank"
+              rel="noopener"
+              ><span data-t="report"></span><i data-icon="arrow"></i
+            ></a>
+          </div>
+          <div>
+            <h3 data-t="keys"></h3>
+            <p data-t="guide"></p>
+            <p data-t="inspect"></p>
+            <button id="save"><i data-icon="save"></i><span data-t="export"></span></button>
+          </div>
+        </div>
+      </details>
+      <noscript>Enable JavaScript to trace the rays.</noscript>
+    </main>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>
